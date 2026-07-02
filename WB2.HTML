@@ -1,0 +1,2312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Karachi Grill | Premium Culinary Lounge</title>
+    <!-- Google Fonts for Ultra-Premium Agency Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    
+    <style>
+      /* --- GLOBAL STYLES & VARIABLE DECLARATIONS --- */
+      :root {
+        --color-bg: #060d1a;
+        --color-bg-light: #0b1426;
+        --color-accent-orange: #f97316;
+        --color-accent-orange-rgb: 249, 115, 22;
+        --color-accent-blue: #2d7dd2;
+        --color-accent-blue-rgb: 45, 125, 210;
+        --color-text-white: #f8fafc;
+        --color-text-gray: #94a3b8;
+        --font-display: 'Outfit', sans-serif;
+        --font-body: 'Inter', sans-serif;
+        --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+
+      body {
+        background-color: var(--color-bg);
+        color: var(--color-text-white);
+        font-family: var(--font-body);
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      /* --- BACKGROUND & PREMIUM AMBIENT GLOWS --- */
+      /* Agency Grid overlay for high-tech premium feel */
+      .grid-overlay {
+        position: fixed;
+        inset: 0;
+        background-image: 
+          linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+        background-size: 50px 50px;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* Ambient glowing atmospheric orbs */
+      .ambient-glow {
+        position: absolute;
+        width: 60vw;
+        height: 60vw;
+        border-radius: 50%;
+        filter: blur(140px);
+        pointer-events: none;
+        opacity: 0.12;
+        z-index: 0;
+      }
+      .glow-orange {
+        top: -10%;
+        left: -10%;
+        background: radial-gradient(circle, rgba(var(--color-accent-orange-rgb), 1) 0%, transparent 70%);
+      }
+      .glow-blue {
+        bottom: 10%;
+        right: -10%;
+        background: radial-gradient(circle, rgba(var(--color-accent-blue-rgb), 1) 0%, transparent 70%);
+      }
+      .glow-center {
+        top: 45%;
+        left: 30%;
+        background: radial-gradient(circle, rgba(var(--color-accent-blue-rgb), 0.8) 0%, transparent 70%);
+        width: 40vw;
+        height: 40vw;
+      }
+
+      /* --- COMMON REUSABLE COMPONENTS --- */
+      .section-container {
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 100px 24px;
+        z-index: 2;
+      }
+
+      .text-accent-orange {
+        color: var(--color-accent-orange);
+      }
+
+      .text-accent-blue {
+        color: var(--color-accent-blue);
+      }
+
+      /* Heading typography with Outfit font */
+      .display-heading {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .heading-center {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .heading-subtitle {
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--color-accent-blue);
+        margin-bottom: 12px;
+      }
+
+      .heading-main {
+        font-size: 2.5rem;
+        color: var(--color-text-white);
+      }
+
+      @media (min-width: 768px) {
+        .heading-main {
+          font-size: 3.2rem;
+        }
+      }
+
+      /* Shimmer sweep effect button */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 28px;
+        border-radius: 8px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+        border: none;
+        z-index: 2;
+      }
+
+      .btn-orange {
+        background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+        color: var(--color-text-white);
+        box-shadow: 0 4px 20px rgba(249, 115, 22, 0.25);
+      }
+
+      .btn-orange:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 25px rgba(249, 115, 22, 0.45);
+      }
+
+      .btn-outline {
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--color-text-white);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .btn-outline:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--color-accent-blue);
+        box-shadow: 0 4px 20px rgba(45, 125, 210, 0.2);
+        transform: translateY(-2px);
+      }
+
+      /* Hover glow shimmer helper */
+      .btn::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg, 
+          transparent, 
+          rgba(255, 255, 255, 0.25), 
+          transparent
+        );
+        transition: none;
+      }
+
+      .btn:hover::after {
+        left: 100%;
+        transition: all 0.65s ease;
+      }
+
+      /* Premium Card Glassmorphism base style */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.025);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 16px;
+        transition: var(--transition-smooth);
+        overflow: hidden;
+      }
+
+      /* Reveal animation on scroll standard */
+      .reveal {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* --- SECTION 1: NAVBAR --- */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 24px 40px;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: var(--transition-smooth);
+      }
+
+      .navbar.scrolled {
+        padding: 16px 40px;
+        background: rgba(6, 13, 26, 0.88);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      }
+
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--color-text-white);
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-logo-icon {
+        width: 38px;
+        height: 38px;
+        background: linear-gradient(135deg, var(--color-accent-orange), #ea580c);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .nav-link {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: 0.95rem;
+        color: var(--color-text-gray);
+        text-decoration: none;
+        transition: var(--transition-smooth);
+        position: relative;
+        padding: 6px 0;
+      }
+
+      .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--color-accent-orange);
+        transition: var(--transition-smooth);
+      }
+
+      .nav-link:hover {
+        color: var(--color-text-white);
+      }
+
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .nav-link.active {
+        color: var(--color-accent-orange);
+      }
+
+      .nav-link.active::after {
+        width: 100%;
+      }
+
+      /* Mobile Hamburger Menu */
+      .hamburger {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 26px;
+        height: 18px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        z-index: 101;
+      }
+
+      .hamburger span {
+        width: 100%;
+        height: 2px;
+        background-color: var(--color-text-white);
+        transition: var(--transition-smooth);
+        transform-origin: left center;
+      }
+
+      .hamburger.open span:nth-child(1) {
+        transform: rotate(45deg);
+      }
+
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+        width: 0;
+      }
+
+      .hamburger.open span:nth-child(3) {
+        transform: rotate(-45deg);
+      }
+
+      .mobile-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        height: 100vh;
+        background-color: rgba(6, 13, 26, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        z-index: 99;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        transition: var(--transition-smooth);
+      }
+
+      .mobile-menu.open {
+        right: 0;
+      }
+
+      .mobile-link {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 1.5rem;
+        color: var(--color-text-gray);
+        text-decoration: none;
+        transition: var(--transition-smooth);
+      }
+
+      .mobile-link:hover, .mobile-link.active {
+        color: var(--color-accent-orange);
+        transform: scale(1.05);
+      }
+
+      @media (min-width: 992px) {
+        .nav-links {
+          display: flex;
+        }
+        .hamburger {
+          display: none;
+        }
+      }
+
+      /* --- SECTION 2: HERO --- */
+      .hero-section {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding-top: 80px;
+      }
+
+      .hero-particle-container {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      /* Floating particles keyframes styling */
+      .particle {
+        position: absolute;
+        background-color: var(--color-accent-orange);
+        border-radius: 50%;
+        opacity: 0.3;
+        animation: floatParticle 10s infinite ease-in-out;
+      }
+
+      .particle-blue {
+        background-color: var(--color-accent-blue);
+      }
+
+      @keyframes floatParticle {
+        0%, 100% {
+          transform: translateY(0) translateX(0) scale(1);
+          opacity: 0.1;
+        }
+        33% {
+          transform: translateY(-80px) translateX(30px) scale(1.3);
+          opacity: 0.4;
+        }
+        66% {
+          transform: translateY(-40px) translateX(-40px) scale(0.8);
+          opacity: 0.2;
+        }
+      }
+
+      .hero-content {
+        max-width: 850px;
+        text-align: center;
+        padding: 0 24px;
+        z-index: 2;
+      }
+
+      .hero-tagline {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        font-weight: 700;
+        color: var(--color-accent-blue);
+        margin-bottom: 20px;
+        display: inline-block;
+        background: rgba(45, 125, 210, 0.08);
+        padding: 6px 16px;
+        border-radius: 30px;
+        border: 1px solid rgba(45, 125, 210, 0.2);
+        animation: fadeInUp 0.8s ease forwards;
+      }
+
+      .hero-title-wrapper {
+        min-height: 140px; /* Prevent cumulative layout shift during typing */
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: 2.8rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.03em;
+        margin-bottom: 24px;
+        background: linear-gradient(135deg, var(--color-text-white) 30%, #cbd5e1 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      @media (min-width: 768px) {
+        .hero-title {
+          font-size: 4.8rem;
+        }
+        .hero-title-wrapper {
+          min-height: 170px;
+        }
+      }
+
+      .typewriter-text {
+        color: var(--color-accent-orange);
+        border-right: 3px solid var(--color-accent-orange);
+        animation: blink 0.75s step-end infinite;
+        white-space: nowrap;
+        background: linear-gradient(135deg, #f97316 0%, #ff9800 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      @keyframes blink {
+        from, to { border-color: transparent }
+        50% { border-color: var(--color-accent-orange); }
+      }
+
+      .hero-description {
+        font-size: 1.1rem;
+        color: var(--color-text-gray);
+        margin-bottom: 38px;
+        max-width: 650px;
+        margin-left: auto;
+        margin-right: auto;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease 0.3s forwards;
+      }
+
+      .hero-ctas {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+        opacity: 0;
+        animation: fadeInUp 0.8s ease 0.5s forwards;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* --- SECTION 3: FEATURED PREMIUM CARDS --- */
+      .featured-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 20px;
+      }
+
+      @media (min-width: 768px) {
+        .featured-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 992px) {
+        .featured-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      /* Lift and glow card effect */
+      .featured-card {
+        cursor: pointer;
+      }
+
+      .featured-card:hover {
+        transform: translateY(-10px);
+        border-color: rgba(249, 115, 22, 0.35);
+        box-shadow: 
+          0 20px 40px rgba(249, 115, 22, 0.12),
+          0 0 25px rgba(249, 115, 22, 0.1);
+      }
+
+      .card-img-wrapper {
+        position: relative;
+        width: 100%;
+        height: 240px;
+        overflow: hidden;
+      }
+
+      .card-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .featured-card:hover .card-img {
+        transform: scale(1.1);
+      }
+
+      .card-badge {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: linear-gradient(135deg, var(--color-accent-blue) 0%, #1e40af 100%);
+        color: var(--color-text-white);
+        font-family: var(--font-display);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 5px 12px;
+        border-radius: 4px;
+        z-index: 10;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      }
+
+      .card-content {
+        padding: 24px;
+      }
+
+      .card-title {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: var(--color-text-white);
+        margin-bottom: 10px;
+        transition: var(--transition-smooth);
+      }
+
+      .featured-card:hover .card-title {
+        color: var(--color-accent-orange);
+      }
+
+      .card-desc {
+        font-size: 0.9rem;
+        color: var(--color-text-gray);
+        margin-bottom: 20px;
+        line-height: 1.5;
+        height: 68px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+      }
+
+      .card-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid rgba(255,255,255,0.06);
+        padding-top: 16px;
+      }
+
+      .card-price {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: var(--color-accent-orange);
+      }
+
+      .card-btn {
+        background: rgba(255,255,255,0.05);
+        color: var(--color-text-white);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-family: var(--font-display);
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .featured-card:hover .card-btn {
+        background: var(--color-accent-orange);
+        border-color: var(--color-accent-orange);
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      }
+
+      /* --- SECTION 4: STATS BAR --- */
+      .stats-section {
+        background-color: var(--color-bg-light);
+        border-y: 1px solid rgba(255, 255, 255, 0.05);
+        position: relative;
+        z-index: 2;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+        text-align: center;
+      }
+
+      @media (min-width: 768px) {
+        .stats-grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .stat-number {
+        font-family: var(--font-display);
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: var(--color-accent-orange);
+        margin-bottom: 6px;
+        letter-spacing: -0.02em;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .stat-label {
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--color-text-gray);
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+
+      /* --- SECTION 5: WHY CHOOSE US (FEATURING PROGRESS BARS) --- */
+      .why-choose-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      @media (min-width: 992px) {
+        .why-choose-layout {
+          grid-template-columns: 1.1fr 0.9fr;
+        }
+      }
+
+      .why-choose-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      @media (min-width: 576px) {
+        .why-choose-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .feature-box {
+        padding: 24px;
+        transition: var(--transition-smooth);
+      }
+
+      .feature-box:hover {
+        transform: translateY(-5px);
+        border-color: rgba(45, 125, 210, 0.3);
+        box-shadow: 0 10px 30px rgba(45, 125, 210, 0.08);
+      }
+
+      .feature-icon-wrapper {
+        width: 46px;
+        height: 46px;
+        background: rgba(45, 125, 210, 0.1);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        color: var(--color-accent-blue);
+        border: 1px solid rgba(45, 125, 210, 0.2);
+        transition: var(--transition-smooth);
+      }
+
+      .feature-box:hover .feature-icon-wrapper {
+        background: var(--color-accent-blue);
+        color: var(--color-text-white);
+        box-shadow: 0 4px 15px rgba(45, 125, 210, 0.4);
+      }
+
+      .feature-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--color-text-white);
+        margin-bottom: 8px;
+      }
+
+      .feature-text {
+        font-size: 0.88rem;
+        color: var(--color-text-gray);
+        line-height: 1.5;
+      }
+
+      /* Skill metrics column styling */
+      .culinary-skills {
+        background: rgba(255, 255, 255, 0.015);
+        border: 1px solid rgba(255,255,255,0.04);
+        padding: 32px;
+        border-radius: 16px;
+      }
+
+      .skills-title {
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: var(--color-text-white);
+      }
+
+      .skills-desc {
+        font-size: 0.9rem;
+        color: var(--color-text-gray);
+        margin-bottom: 24px;
+      }
+
+      .skill-bar-wrapper {
+        margin-bottom: 20px;
+      }
+
+      .skill-bar-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-family: var(--font-display);
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--color-text-white);
+      }
+
+      .skill-bar-bg {
+        width: 100%;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+
+      .skill-bar-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--color-accent-blue) 0%, var(--color-accent-orange) 100%);
+        border-radius: 10px;
+        transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      /* --- SECTION 6: TESTIMONIALS --- */
+      .testimonials-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      @media (min-width: 768px) {
+        .testimonials-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 992px) {
+        .testimonials-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      .testimonial-card {
+        padding: 32px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .testimonial-card:hover {
+        border-color: rgba(249, 115, 22, 0.25);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .stars-container {
+        display: flex;
+        gap: 4px;
+        margin-bottom: 18px;
+        color: #facc15; /* Golden Yellow */
+      }
+
+      .testimonial-text {
+        font-size: 0.95rem;
+        color: var(--color-text-gray);
+        font-style: italic;
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+
+      .reviewer-profile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .reviewer-initial {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--color-accent-blue) 0%, #1e40af 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--color-text-white);
+        border: 2px solid rgba(255,255,255,0.1);
+      }
+
+      .reviewer-initial-orange {
+        background: linear-gradient(135deg, var(--color-accent-orange) 0%, #ea580c 100%);
+      }
+
+      .reviewer-name {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--color-text-white);
+        margin-bottom: 2px;
+      }
+
+      .reviewer-title {
+        font-size: 0.8rem;
+        color: var(--color-text-gray);
+      }
+
+      /* --- SECTION 7: CONTACT FORM --- */
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      @media (min-width: 992px) {
+        .contact-layout {
+          grid-template-columns: 0.85fr 1.15fr;
+        }
+      }
+
+      .contact-info-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+
+      .contact-card-item {
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+      }
+
+      .contact-icon-circle {
+        width: 50px;
+        height: 50px;
+        background: rgba(249, 115, 22, 0.08);
+        border: 1px solid rgba(249, 115, 22, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-accent-orange);
+        flex-shrink: 0;
+      }
+
+      .contact-info-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--color-text-white);
+        margin-bottom: 4px;
+      }
+
+      .contact-info-text {
+        font-size: 0.92rem;
+        color: var(--color-text-gray);
+        line-height: 1.5;
+      }
+
+      .contact-form-card {
+        padding: 40px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      @media (min-width: 576px) {
+        .form-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .form-grid-full {
+          grid-column: span 2;
+        }
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .form-label {
+        font-family: var(--font-display);
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: var(--color-text-white);
+        letter-spacing: 0.02em;
+      }
+
+      .form-input {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        padding: 12px 16px;
+        color: var(--color-text-white);
+        font-family: var(--font-body);
+        font-size: 0.95rem;
+        transition: var(--transition-smooth);
+        outline: none;
+      }
+
+      .form-input:focus {
+        border-color: var(--color-accent-blue);
+        background: rgba(255, 255, 255, 0.04);
+        box-shadow: 0 0 10px rgba(45, 125, 210, 0.25);
+      }
+
+      textarea.form-input {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      /* --- SECTION 8: FOOTER --- */
+      .footer {
+        background-color: #030712;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 80px 24px 40px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .footer-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 50px;
+        margin-bottom: 60px;
+      }
+
+      @media (min-width: 768px) {
+        .footer-grid {
+          grid-template-columns: 1.5fr 1fr 1fr;
+        }
+      }
+
+      .footer-about {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .footer-desc {
+        font-size: 0.9rem;
+        color: var(--color-text-gray);
+        line-height: 1.6;
+        max-width: 400px;
+      }
+
+      .footer-title {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 1.15rem;
+        color: var(--color-text-white);
+        margin-bottom: 20px;
+        position: relative;
+      }
+
+      .footer-title::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 30px;
+        height: 2px;
+        background-color: var(--color-accent-orange);
+      }
+
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .footer-link {
+        font-size: 0.9rem;
+        color: var(--color-text-gray);
+        text-decoration: none;
+        transition: var(--transition-smooth);
+        display: inline-block;
+      }
+
+      .footer-link:hover {
+        color: var(--color-accent-orange);
+        transform: translateX(5px);
+      }
+
+      .footer-hours-item {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: var(--color-text-gray);
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        padding-bottom: 8px;
+        margin-bottom: 8px;
+      }
+
+      .footer-bottom {
+        max-width: 1200px;
+        margin: 0 auto;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      @media (min-width: 576px) {
+        .footer-bottom {
+          flex-direction: row;
+        }
+      }
+
+      .copyright {
+        font-size: 0.85rem;
+        color: var(--color-text-gray);
+        text-align: center;
+      }
+
+      .footer-socials {
+        display: flex;
+        gap: 12px;
+      }
+
+      .social-circle {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.03);
+        border: 1px solid rgba(255,255,255,0.08);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-gray);
+        text-decoration: none;
+        transition: var(--transition-smooth);
+      }
+
+      .social-circle:hover {
+        background: var(--color-accent-orange);
+        color: var(--color-text-white);
+        border-color: var(--color-accent-orange);
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+        transform: translateY(-2px);
+      }
+
+      /* --- POPUP/MODAL SYSTEM --- */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(6, 13, 26, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 110;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: var(--transition-smooth);
+        padding: 24px;
+      }
+
+      .modal-backdrop.active {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .modal-container {
+        background-color: var(--color-bg-light);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        width: 100%;
+        max-width: 550px;
+        transform: translateY(30px);
+        transition: var(--transition-smooth);
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .modal-backdrop.active .modal-container {
+        transform: translateY(0);
+      }
+
+      .modal-header-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+      }
+
+      .modal-content {
+        padding: 32px;
+      }
+
+      .modal-title {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--color-text-white);
+        margin-bottom: 8px;
+      }
+
+      .modal-badge {
+        display: inline-block;
+        background: rgba(249, 115, 22, 0.08);
+        border: 1px solid rgba(249, 115, 22, 0.2);
+        color: var(--color-accent-orange);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 4px 10px;
+        border-radius: 4px;
+        margin-bottom: 16px;
+      }
+
+      .modal-desc {
+        font-size: 0.95rem;
+        color: var(--color-text-gray);
+        line-height: 1.6;
+        margin-bottom: 24px;
+      }
+
+      /* Detail grid in Modal */
+      .modal-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        background: rgba(255,255,255,0.02);
+        border: 1px solid rgba(255,255,255,0.04);
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 28px;
+      }
+
+      .modal-detail-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .modal-detail-label {
+        font-size: 0.75rem;
+        color: var(--color-text-gray);
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+        margin-bottom: 2px;
+      }
+
+      .modal-detail-value {
+        font-family: var(--font-display);
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--color-text-white);
+      }
+
+      .modal-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+      }
+
+      .modal-close-btn {
+        background-color: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        color: var(--color-text-white);
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-family: var(--font-display);
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition-smooth);
+      }
+
+      .modal-close-btn:hover {
+        background-color: rgba(255,255,255,0.1);
+      }
+
+      /* Specific popup style for Success message */
+      .success-modal {
+        text-align: center;
+        padding: 40px;
+      }
+
+      .success-icon-wrapper {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(16, 185, 129, 0.1);
+        border: 2px solid #10b981;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        color: #10b981;
+      }
+
+      .success-title {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--color-text-white);
+        margin-bottom: 12px;
+      }
+
+      .success-text {
+        font-size: 0.95rem;
+        color: var(--color-text-gray);
+        line-height: 1.6;
+        margin-bottom: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Premium Agency Grid Overlay -->
+    <div class="grid-overlay"></div>
+
+    <!-- Atmospheric Glow Highlights -->
+    <div class="ambient-glow glow-orange"></div>
+    <div class="ambient-glow glow-blue"></div>
+
+    <!-- --- SECTION 1: NAVBAR --- -->
+    <nav class="navbar" id="navbar">
+      <a href="#home" class="nav-logo">
+        <div class="nav-logo-icon">
+          <!-- Premium Flame Icon representing the charcoal grill lounge -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+          </svg>
+        </div>
+        THE KARACHI GRILL
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="nav-links">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#featured" class="nav-link">Signatures</a>
+        <a href="#why-choose" class="nav-link">Culinary Mastery</a>
+        <a href="#testimonials" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Reservations</a>
+      </div>
+
+      <!-- Hamburger Button (Mobile) -->
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Mobile Dropdown Menu -->
+      <div class="mobile-menu" id="mobile-menu">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#featured" class="mobile-link">Signatures</a>
+        <a href="#why-choose" class="mobile-link">Culinary Mastery</a>
+        <a href="#testimonials" class="mobile-link">Reviews</a>
+        <a href="#contact" class="mobile-link">Reservations</a>
+      </div>
+    </nav>
+
+
+    <!-- --- SECTION 2: HERO --- -->
+    <header class="hero-section" id="home">
+      <!-- Dynamic Floating Particles container -->
+      <div class="hero-particle-container" id="hero-particles"></div>
+
+      <div class="hero-content">
+        <span class="hero-tagline">Karachi's Premium Culinary Lounge</span>
+        
+        <div class="hero-title-wrapper">
+          <h1 class="hero-title">
+            REDEFINING <br/>
+            <span class="typewriter-text" id="typewriter-output"></span>
+          </h1>
+        </div>
+
+        <p class="hero-description">
+          Experience the theatre of live gourmet charcoal cooking and rich heritage recipes on the coast of Karachi. Created with unmatched culinary artistry and luxury.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-orange shimmer-btn">Book Premium Deck</a>
+          <a href="#featured" class="btn btn-outline">Explore Royal Menu</a>
+        </div>
+      </div>
+    </header>
+
+
+    <!-- --- SECTION 3: FEATURED MENU SECTION --- -->
+    <section class="section-container reveal" id="featured">
+      <div class="heading-center">
+        <span class="heading-subtitle">Our Signature Creations</span>
+        <h2 class="display-heading heading-main">The Royal Culinary Feast</h2>
+      </div>
+
+      <div class="featured-grid">
+        <!-- Card 1 -->
+        <div class="glass-card featured-card" onclick="openProductDetail('kabab')">
+          <div class="card-img-wrapper">
+            <span class="card-badge">Charcoal Oven</span>
+            <img class="card-img" src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=800&auto=format&fit=crop" alt="Sizzling Seekh Kabab Feast" />
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Seekh Kabab Imperial</h3>
+            <p class="card-desc">Tender hand-ground local beef skewers, infused with heirloom organic spices, slow-barbequed over hot timber charcoal until meltingly tender.</p>
+            <div class="card-footer">
+              <span class="card-price">PKR 1,850</span>
+              <button class="card-btn">
+                Reserve Portion
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-card featured-card" onclick="openProductDetail('karahi')">
+          <div class="card-img-wrapper">
+            <span class="card-badge">Wok Classics</span>
+            <img class="card-img" src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=800&auto=format&fit=crop" alt="Premium Mutton Karahi" />
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Mutton Karahi Majestic</h3>
+            <p class="card-desc">Premium tender mountain goat chunks sizzled in raw local butter, mountain salt, green chilies, and hand-milled black pepper in iron woks.</p>
+            <div class="card-footer">
+              <span class="card-price">PKR 2,950</span>
+              <button class="card-btn">
+                Reserve Portion
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card featured-card" onclick="openProductDetail('biryani')">
+          <div class="card-img-wrapper">
+            <span class="card-badge">Rice Majesty</span>
+            <img class="card-img" src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop" alt="Majestic Saffron Biryani" />
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Saffron Crown Biryani</h3>
+            <p class="card-desc">Royal Basmati layered with slow-cooked organic chicken, Kashmiri saffron extract, toasted mint leaves, and sweet caramelized brown onions.</p>
+            <div class="card-footer">
+              <span class="card-price">PKR 1,450</span>
+              <button class="card-btn">
+                Reserve Portion
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- --- SECTION 4: STATS BAR WITH COUNTERS --- -->
+    <section class="stats-section">
+      <div class="section-container" id="stats-container">
+        <div class="stats-grid">
+          <!-- Stat 1 -->
+          <div class="stat-item">
+            <span class="stat-number" data-target="15000">0</span>
+            <span class="stat-label">Connoisseurs Served</span>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="stat-item">
+            <span class="stat-number" data-target="12">0</span>
+            <span class="stat-label">Master Chefs</span>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="stat-item">
+            <span class="stat-number" data-target="100">0</span>
+            <span class="stat-label">Hygiene Rating %</span>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="stat-item">
+            <span class="stat-number" data-target="30">0</span>
+            <span class="stat-label">Heritage Recipes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- --- SECTION 5: WHY CHOOSE US (FEATURING PROGRESS BARS) --- -->
+    <section class="section-container reveal" id="why-choose">
+      <div class="ambient-glow glow-center"></div>
+
+      <div class="heading-center">
+        <span class="heading-subtitle">Our Standard</span>
+        <h2 class="display-heading heading-main">Uncompromising Gastronomy</h2>
+      </div>
+
+      <div class="why-choose-layout">
+        <!-- Feature cards grid -->
+        <div class="why-choose-grid">
+          <!-- Feature 1 -->
+          <div class="glass-card feature-box">
+            <div class="feature-icon-wrapper">
+              <!-- Leaf / Spice Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 2 5.5a7 7 0 0 1-10 12.5z"/>
+                <path d="M11 20a11.9 11.9 0 0 1-5-8.5c0-4 1.5-6.5 5-8.5"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Artisanal Spices</h3>
+            <p class="feature-text">We hand-source our spices from direct valleys, roasting and grinding them daily to release complete sensory essential oils.</p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="glass-card feature-box">
+            <div class="feature-icon-wrapper">
+              <!-- Flame Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Real Timber Flame</h3>
+            <p class="feature-text">Authentic open-flame cooking over handpicked acacia and olive timber charcoal, yielding rich deep caramelized outer layers.</p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="glass-card feature-box">
+            <div class="feature-icon-wrapper">
+              <!-- Shield Check Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 11 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Sterile Kitchens</h3>
+            <p class="feature-text">Our culinary zones match absolute highest standards. Every pan, chef glove, and knife is treated and managed under full sanitization protocols.</p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="glass-card feature-box">
+            <div class="feature-icon-wrapper">
+              <!-- MapPin Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Marine Deck Sights</h3>
+            <p class="feature-text">Dine in modern luxury under the cool marine evening breeze of Karachi's coastline, with beautiful unobstructed views.</p>
+          </div>
+        </div>
+
+        <!-- Animated Progress Bars representing our core quality checks -->
+        <div class="culinary-skills" id="skills-section">
+          <h3 class="skills-title">Artisan Quality Metrices</h3>
+          <p class="skills-desc">Our commitment to culinary perfection can be measured across our strict food development metrics.</p>
+
+          <!-- Metric 1 -->
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar-header">
+              <span>Smoke Infusion Accuracy</span>
+              <span class="skill-percentage" data-val="98%">0%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-percent="98%"></div>
+            </div>
+          </div>
+
+          <!-- Metric 2 -->
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar-header">
+              <span>Authentic Spice Purity</span>
+              <span class="skill-percentage" data-val="100%">0%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-percent="100%"></div>
+            </div>
+          </div>
+
+          <!-- Metric 3 -->
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar-header">
+              <span>Fresh Coastal Ingress</span>
+              <span class="skill-percentage" data-val="95%">0%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-percent="95%"></div>
+            </div>
+          </div>
+
+          <!-- Metric 4 -->
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar-header">
+              <span>Elite Deck Hospitality</span>
+              <span class="skill-percentage" data-val="97%">0%</span>
+            </div>
+            <div class="skill-bar-bg">
+              <div class="skill-bar-fill" data-percent="97%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- --- SECTION 6: TESTIMONIALS --- -->
+    <section class="section-container reveal" id="testimonials">
+      <div class="heading-center">
+        <span class="heading-subtitle">Diner Chronicles</span>
+        <h2 class="display-heading heading-main">Praises From Food Lovers</h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Review 1 -->
+        <div class="glass-card testimonial-card">
+          <div>
+            <div class="stars-container">
+              <!-- 5 Stars SVGs -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testimonial-text">
+              "The Seekh Kababs melted away instantly. The depth of that natural timber smoke aroma was mind blowing. Easily the finest luxury grill room in all of Karachi."
+            </p>
+          </div>
+          <div class="reviewer-profile">
+            <div class="reviewer-initial">HS</div>
+            <div>
+              <h4 class="reviewer-name">Hamza Siddiqui</h4>
+              <span class="reviewer-title">Karachi Food Critic</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="glass-card testimonial-card">
+          <div>
+            <div class="stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testimonial-text">
+              "The marine deck views paired with the majestic Saffron Crown Biryani made our evening unforgettable. Exquisite flavor profiling and presentation!"
+            </p>
+          </div>
+          <div class="reviewer-profile">
+            <div class="reviewer-initial reviewer-initial-orange">AK</div>
+            <div>
+              <h4 class="reviewer-name">Ayesha Khan</h4>
+              <span class="reviewer-title">Lifestyle Vlogger</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="glass-card testimonial-card">
+          <div>
+            <div class="stars-container">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <p class="testimonial-text">
+              "Masterful wok speed, incredible flavor depths, and full attention to hygienic cooking standards. A stellar dining experience from arrival to departure."
+            </p>
+          </div>
+          <div class="reviewer-profile">
+            <div class="reviewer-initial">ZM</div>
+            <div>
+              <h4 class="reviewer-name">Dr. Zain Malik</h4>
+              <span class="reviewer-title">Gourmet Connoisseur</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- --- SECTION 7: CONTACT & RESERVATIONS --- -->
+    <section class="section-container reveal" id="contact">
+      <div class="heading-center">
+        <span class="heading-subtitle">Secured Entry</span>
+        <h2 class="display-heading heading-main">Book Your Culinary Lounge Experience</h2>
+      </div>
+
+      <div class="contact-layout">
+        <!-- Contact details left panel -->
+        <div class="contact-info-panel">
+          <div class="contact-card-item">
+            <div class="contact-icon-circle">
+              <!-- Location Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="contact-info-title">Dine With Us</h4>
+              <p class="contact-info-text">Plot 24, Coastal Marine Drive, Phase 8, DHA, Karachi, Pakistan</p>
+            </div>
+          </div>
+
+          <div class="contact-card-item">
+            <div class="contact-icon-circle">
+              <!-- Phone Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="contact-info-title">Telephone Reservations</h4>
+              <p class="contact-info-text">+92 21 111 500 600<br/>+92 300 1234567</p>
+            </div>
+          </div>
+
+          <div class="contact-card-item">
+            <div class="contact-icon-circle">
+              <!-- Mail Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="contact-info-title">Electronic Inquiry</h4>
+              <p class="contact-info-text">concierge@thekarachigrill.com<br/>events@thekarachigrill.com</p>
+            </div>
+          </div>
+
+          <div class="contact-card-item">
+            <div class="contact-icon-circle">
+              <!-- Clock Icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="contact-info-title">Operating Standard Hours</h4>
+              <p class="contact-info-text">Mon - Thu: 5:00 PM - 1:00 AM<br/>Fri - Sun: 5:00 PM - 3:00 AM</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Glassmorphism interactive reservation form -->
+        <div class="glass-card contact-form-card">
+          <form id="reservation-form" onsubmit="handleFormSubmission(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="user-name">Your Full Name</label>
+                <input class="form-input" type="text" id="user-name" required placeholder="Hamza Siddiqui" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="user-email">Email Address</label>
+                <input class="form-input" type="email" id="user-email" required placeholder="hamza@gmail.com" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="user-phone">Mobile Contact Number</label>
+                <input class="form-input" type="tel" id="user-phone" required placeholder="+92 300 1234567" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="guest-count">Guest Count Selection</label>
+                <input class="form-input" type="number" id="guest-count" required min="1" max="20" value="4" />
+              </div>
+
+              <div class="form-group form-grid-full">
+                <label class="form-label" for="booking-date">Preferred Date & Session Hour</label>
+                <input class="form-input" type="datetime-local" id="booking-date" required />
+              </div>
+
+              <div class="form-group form-grid-full">
+                <label class="form-label" for="user-msg">Special Dining Requests (Dietary/Seating Preference)</label>
+                <textarea class="form-input" id="user-msg" placeholder="We would love an open deck seat overlooking the seaside, if possible."></textarea>
+              </div>
+
+              <div class="form-group form-grid-full" style="margin-top: 10px;">
+                <button type="submit" class="btn btn-orange shimmer-btn w-full">Submit Seat Reservation</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- --- SECTION 8: FOOTER --- -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="#home" class="nav-logo" style="margin-bottom: 8px;">
+            <div class="nav-logo-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+              </svg>
+            </div>
+            THE KARACHI GRILL
+          </a>
+          <p class="footer-desc">
+            An elite beachside culinary experience combining pure timber smoke theater, hand-roasted organic spices, and majestic Karachi coastal views.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Culinary Portals</h4>
+          <ul class="footer-links">
+            <li><a href="#home" class="footer-link">Home Portal</a></li>
+            <li><a href="#featured" class="footer-link">Royal Menu</a></li>
+            <li><a href="#why-choose" class="footer-link">Culinary standards</a></li>
+            <li><a href="#testimonials" class="footer-link">Review log</a></li>
+            <li><a href="#contact" class="footer-link">Deck reservation</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Operating Standard Hours</h4>
+          <div class="footer-hours-item">
+            <span>Monday - Thursday</span>
+            <span>5 PM - 1 AM</span>
+          </div>
+          <div class="footer-hours-item">
+            <span>Friday - Saturday</span>
+            <span>5 PM - 3 AM</span>
+          </div>
+          <div class="footer-hours-item">
+            <span>Sunday Session</span>
+            <span>5 PM - 3 AM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          &copy; 2026 The Karachi Grill Premium Lounge. All Rights Preserved. Designed with Premium Craftsmanship.
+        </p>
+
+        <div class="footer-socials">
+          <a href="#" class="social-circle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a href="#" class="social-circle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-circle">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+
+    <!-- --- POPUP MODAL COMPONENT (FOR CARD DETAIL CLICKS) --- -->
+    <div class="modal-backdrop" id="product-modal">
+      <div class="modal-container">
+        <img id="modal-img" class="modal-header-img" src="" alt="" />
+        <div class="modal-content">
+          <span class="modal-badge" id="modal-badge"></span>
+          <h3 class="modal-title" id="modal-title"></h3>
+          <p class="modal-desc" id="modal-desc"></p>
+          
+          <div class="modal-details">
+            <div class="modal-detail-item">
+              <span class="modal-detail-label">Portion Size</span>
+              <span class="modal-detail-value" id="modal-portion">Standard Serves 2</span>
+            </div>
+            <div class="modal-detail-item">
+              <span class="modal-detail-label">Chef Secret Accent</span>
+              <span class="modal-detail-value" id="modal-secret">Acacia Coal smoke</span>
+            </div>
+            <div class="modal-detail-item" style="margin-top: 8px;">
+              <span class="modal-detail-label">Pre-Heat Cooking time</span>
+              <span class="modal-detail-value" id="modal-time">25-30 Minutes</span>
+            </div>
+            <div class="modal-detail-item" style="margin-top: 8px;">
+              <span class="modal-detail-label">Price Rate</span>
+              <span class="modal-detail-value text-accent-orange" id="modal-price"></span>
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button class="modal-close-btn" onclick="closeProductModal()">Close Details</button>
+            <a href="#contact" class="btn btn-orange shimmer-btn" onclick="closeProductModal()" style="padding: 10px 24px; font-size: 0.9rem;">Book Reservation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- --- SUCCESS MESSAGE MODAL (FOR FORM SUBMISSION) --- -->
+    <div class="modal-backdrop" id="success-modal">
+      <div class="modal-container" style="max-width: 480px;">
+        <div class="success-modal">
+          <div class="success-icon-wrapper">
+            <!-- Green Check Icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3 class="success-title">Seat Reserved Successfully!</h3>
+          <p class="success-text" id="success-msg">
+            Thank you, Hamza Siddiqui. Your premium lounge reservation request for guest size 4 has been recorded. Our elite deck host will message your phone number shortly to verify.
+          </p>
+          <button class="btn btn-orange shimmer-btn w-full" onclick="closeSuccessModal()">Excellent, Return</button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- --- JAVASCRIPT LOGIC WORKFLOWS --- -->
+    <script>
+      /* --- 1. HERO FLOATING PARTICLES SYSTEM --- */
+      function createHeroParticles() {
+        const container = document.getElementById('hero-particles');
+        if (!container) return;
+        
+        // Spawn 20 Premium floating spheres
+        const numParticles = 20;
+        for (let i = 0; i < numParticles; i++) {
+          const particle = document.createElement('div');
+          
+          // Randomize coloring (orange or blue)
+          const isBlue = Math.random() > 0.5;
+          particle.className = isBlue ? 'particle particle-blue' : 'particle';
+          
+          // Randomize dimensions
+          const size = Math.random() * 12 + 6; // 6px to 18px
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          
+          // Randomize starting location
+          particle.style.top = `${Math.random() * 100}%`;
+          particle.style.left = `${Math.random() * 100}%`;
+          
+          // Randomize float timing delay
+          const duration = Math.random() * 8 + 8; // 8s to 16s
+          const delay = Math.random() * -10; // immediate negative delays
+          particle.style.animationDuration = `${duration}s`;
+          particle.style.animationDelay = `${delay}s`;
+          
+          container.appendChild(particle);
+        }
+      }
+
+      /* --- 2. HERO HEADING TYPEWRITER EFFECT --- */
+      const phrases = [
+        "FINE CHARCOAL COAL THEATER",
+        "TRADITIONAL SPICE HERITAGE",
+        "LUXURIOUS OCEAN DINING"
+      ];
+      let phraseIdx = 0;
+      let charIdx = 0;
+      let isDeleting = false;
+      let typingSpeed = 75; // speed in ms
+
+      function runTypewriter() {
+        const target = document.getElementById('typewriter-output');
+        if (!target) return;
+
+        const currentPhrase = phrases[phraseIdx];
+        
+        if (isDeleting) {
+          target.innerHTML = currentPhrase.substring(0, charIdx - 1);
+          charIdx--;
+          typingSpeed = 40; // delete speed is faster
+        } else {
+          target.innerHTML = currentPhrase.substring(0, charIdx + 1);
+          charIdx++;
+          typingSpeed = 80; // normal writing speed
+        }
+
+        // Wait checks
+        if (!isDeleting && charIdx === currentPhrase.length) {
+          isDeleting = true;
+          typingSpeed = 2000; // pause at peak
+        } else if (isDeleting && charIdx === 0) {
+          isDeleting = false;
+          phraseIdx = (phraseIdx + 1) % phrases.length;
+          typingSpeed = 500; // pause before rewriting next phrase
+        }
+
+        setTimeout(runTypewriter, typingSpeed);
+      }
+
+      /* --- 3. NAVBAR GLASSMORPHISM SCROLL RESPONSE --- */
+      function checkNavbarScroll() {
+        const navbar = document.getElementById('navbar');
+        if (!navbar) return;
+        
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      }
+
+      /* --- 4. MOBILE HAMBURGER MENU ACTIONS --- */
+      function setupMobileMenu() {
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        if (!hamburgerBtn || !mobileMenu) return;
+
+        // Toggle triggers
+        hamburgerBtn.addEventListener('click', () => {
+          hamburgerBtn.classList.toggle('open');
+          mobileMenu.classList.toggle('open');
+        });
+
+        // Close when a link inside is clicked
+        mobileLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            hamburgerBtn.classList.remove('open');
+            mobileMenu.classList.remove('open');
+          });
+        });
+      }
+
+      /* --- 5. SCROLL REVEAL (INTERSECTION OBSERVER) --- */
+      function setupScrollReveal() {
+        const reveals = document.querySelectorAll('.reveal');
+        
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('active');
+            }
+          });
+        }, {
+          threshold: 0.15,
+          rootMargin: "0px 0px -50px 0px"
+        });
+
+        reveals.forEach(el => observer.observe(el));
+      }
+
+      /* --- 6. NUMBERS STATS COUNTER ANIMATIONS --- */
+      let statsAnimated = false;
+      function animateStats() {
+        const statsContainer = document.getElementById('stats-container');
+        if (!statsContainer || statsAnimated) return;
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !statsAnimated) {
+              statsAnimated = true;
+              startCounting();
+            }
+          });
+        }, { threshold: 0.2 });
+
+        observer.observe(statsContainer);
+      }
+
+      function startCounting() {
+        const counters = document.querySelectorAll('.stat-number');
+        
+        counters.forEach(counter => {
+          const target = parseInt(counter.getAttribute('data-target'));
+          const duration = 2000; // 2 seconds total count rate
+          const stepTime = Math.max(Math.floor(duration / target), 15);
+          let current = 0;
+          
+          // Increment calculation
+          const increment = Math.ceil(target / (duration / stepTime));
+
+          const interval = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(interval);
+            }
+            
+            // Format thousands beautifully
+            if (current >= 1000) {
+              counter.innerHTML = (current / 1000).toFixed(1) + 'k+';
+            } else if (target === 100) {
+              counter.innerHTML = current + '%';
+            } else {
+              counter.innerHTML = current + '+';
+            }
+          }, stepTime);
+        });
+      }
+
+      /* --- 7. PROGRESS SKILLS BAR ANIMATIONS --- */
+      let skillsAnimated = false;
+      function setupSkillsAnimate() {
+        const skillsSection = document.getElementById('skills-section');
+        if (!skillsSection) return;
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !skillsAnimated) {
+              skillsAnimated = true;
+              fillSkillsProgress();
+            }
+          });
+        }, { threshold: 0.2 });
+
+        observer.observe(skillsSection);
+      }
+
+      function fillSkillsProgress() {
+        const fills = document.querySelectorAll('.skill-bar-fill');
+        const percentages = document.querySelectorAll('.skill-percentage');
+
+        fills.forEach(fill => {
+          const targetPercent = fill.getAttribute('data-percent');
+          fill.style.width = targetPercent;
+        });
+
+        percentages.forEach(perc => {
+          const targetVal = parseInt(perc.getAttribute('data-val'));
+          let current = 0;
+          const interval = setInterval(() => {
+            if (current >= targetVal) {
+              perc.innerHTML = targetVal + '%';
+              clearInterval(interval);
+            } else {
+              current++;
+              perc.innerHTML = current + '%';
+            }
+          }, 15);
+        });
+      }
+
+      /* --- 8. CARD DETAIL DIALOG MODAL DATA --- */
+      const productDatabase = {
+        kabab: {
+          title: "Seekh Kabab Imperial",
+          badge: "Signatures - Charcoal Oven",
+          desc: "Our Seekh Kabab Imperial is a work of slow-fire gastronomy. Hand-ground organic beef cut is mixed with a secret array of 14 wild spices including fresh coriander seed hulls, toasted cumin, and long red dry chilies. The skewers are then grilled over real timber coals, basted with farm butter regularly to retain peak moisture levels.",
+          image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?q=80&w=800&auto=format&fit=crop",
+          price: "PKR 1,850",
+          portion: "Generous Serves 2-3",
+          secret: "Heirloom dry pomegranate seeds",
+          time: "20-25 Minutes Prep"
+        },
+        karahi: {
+          title: "Mutton Karahi Majestic",
+          badge: "Wok Classics - Iron Cooked",
+          desc: "This majestic mutton karahi represents authentic northern spice legacy. Selected chunks of tender mountain goat are sizzled in real dairy butter in deep heavy-bottom iron woks over furious intense open flames. Seared along with vine-ripened red tomatoes, green cardamom pods, and thick black pepper corn crush.",
+          image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?q=80&w=800&auto=format&fit=crop",
+          price: "PKR 2,950",
+          portion: "Generous Serves 3",
+          secret: "Butter seared ginger shreds",
+          time: "30-35 Minutes Prep"
+        },
+        biryani: {
+          title: "Saffron Crown Biryani",
+          badge: "Rice Majesty - Slow Dum",
+          desc: "A fragrant rice masterpiece for the royal palate. Elite grade extra-long Basmati grains are boiled along with wild spices then carefully layered with organic spring chicken curry. Enhanced with high-grade organic Kashmiri Saffron water, fresh peppermint, coriander leaves, and hand-sliced caramelized brown onions before slow steaming (Dum).",
+          image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop",
+          price: "PKR 1,450",
+          portion: "Generous Serves 2-3",
+          secret: "Pure basmati aged 2 years",
+          time: "25 Minutes Prep"
+        }
+      };
+
+      function openProductDetail(key) {
+        const item = productDatabase[key];
+        if (!item) return;
+
+        document.getElementById('modal-img').src = item.image;
+        document.getElementById('modal-img').alt = item.title;
+        document.getElementById('modal-badge').innerText = item.badge;
+        document.getElementById('modal-title').innerText = item.title;
+        document.getElementById('modal-desc').innerText = item.desc;
+        document.getElementById('modal-price').innerText = item.price;
+        document.getElementById('modal-portion').innerText = item.portion;
+        document.getElementById('modal-secret').innerText = item.secret;
+        document.getElementById('modal-time').innerText = item.time;
+
+        const modal = document.getElementById('product-modal');
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden'; // block viewport scrolls
+      }
+
+      function closeProductModal() {
+        const modal = document.getElementById('product-modal');
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto'; // restore view scrolls
+      }
+
+      // Close modal on click outside content card
+      document.getElementById('product-modal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('product-modal')) {
+          closeProductModal();
+        }
+      });
+
+      /* --- 9. INTERACTIVE RESERVATION FORM ACTIONS --- */
+      function handleFormSubmission(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('user-name').value;
+        const guests = document.getElementById('guest-count').value;
+        const email = document.getElementById('user-email').value;
+        
+        // Assemble beautiful response summary inside the success modal
+        const summaryText = `Thank you, ${name}. Your premium lounge reservation for guest size ${guests} has been recorded. An elite deck host will email you at (${email}) and message your mobile contact shortly to coordinate your sea-view table placement.`;
+        
+        document.getElementById('success-msg').innerText = summaryText;
+        
+        // Clear inputs
+        document.getElementById('reservation-form').reset();
+        
+        // Open Success popup
+        openSuccessModal();
+      }
+
+      function openSuccessModal() {
+        document.getElementById('success-modal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSuccessModal() {
+        document.getElementById('success-modal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+      }
+
+      // Close success modal on click outside
+      document.getElementById('success-modal').addEventListener('click', (e) => {
+        if (e.target === document.getElementById('success-modal')) {
+          closeSuccessModal();
+        }
+      });
+
+      /* --- 10. ACTIVE LINK HIGHLIGHTING ON VIEWPORT SCROLLS --- */
+      function setupActiveNavHighlighting() {
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('header, section');
+
+        window.addEventListener('scroll', () => {
+          let currentId = '';
+          const scrollPos = window.scrollY + 120; // offset factor
+
+          sections.forEach(section => {
+            if (section.offsetTop <= scrollPos && (section.offsetTop + section.offsetHeight) > scrollPos) {
+              currentId = section.getAttribute('id');
+            }
+          });
+
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${currentId}`) {
+              link.classList.add('active');
+            }
+          });
+        });
+      }
+
+      /* --- EVENT BOOT INITIALIZERS --- */
+      window.addEventListener('DOMContentLoaded', () => {
+        createHeroParticles();
+        runTypewriter();
+        setupMobileMenu();
+        setupScrollReveal();
+        animateStats();
+        setupSkillsAnimate();
+        setupActiveNavHighlighting();
+        
+        // Initial scroll call for navbar state check
+        checkNavbarScroll();
+      });
+
+      window.addEventListener('scroll', () => {
+        checkNavbarScroll();
+      });
+    </script>
+  </body>
+</html>

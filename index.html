@@ -1,0 +1,720 @@
+<br>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karachi Biryani House - Taste of Karachi</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN (v4 Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              orange: '#f97316',
+              navy: '#060d1a',
+              navyLight: '#0f1c34',
+              navyCard: '#0a1424',
+              gold: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #060d1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #f97316;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ea580c;
+    }
+    body {
+      background-color: #060d1a;
+      color: #f3f4f6;
+    }
+    @keyframes floatParticle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+    .custom-floating-grain {
+      animation: floatParticle 8s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+  <!-- STICKY NAVBAR -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-40 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center bg-transparent">
+    <div class="flex items-center gap-3">
+      <div class="bg-brand-orange text-white p-2.5 rounded-full shadow-lg shadow-orange-500/25">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flame"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+      </div>
+      <div>
+        <span class="font-display font-bold text-xl tracking-wide text-white">MAMU<span class="text-brand-orange"> BIRYANI</span></span>
+        <span class="block text-[10px] tracking-[0.25em] text-orange-400/80 font-medium uppercase">House of Dum Spice</span>
+      </div>
+    </div>
+    
+    <div class="hidden md:flex items-center gap-8 font-medium">
+      <a href="#home" class="text-white hover:text-brand-orange transition-colors">Home</a>
+      <a href="#menu" class="text-gray-300 hover:text-brand-orange transition-colors">Menu</a>
+      <a href="#why-us" class="text-gray-300 hover:text-brand-orange transition-colors">Why Us</a>
+      <a href="#contact" class="text-gray-300 hover:text-brand-orange transition-colors">Contact</a>
+    </div>
+
+    <div class="hidden md:block">
+      <a href="#menu" class="bg-brand-orange hover:bg-orange-600 text-white font-semibold px-6 py-2.5 rounded-full transition-all duration-300 shadow-md shadow-orange-500/20 hover:shadow-orange-500/40 text-sm">
+        Order Now
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button onclick="toggleMobileMenu()" class="md:hidden text-white hover:text-brand-orange focus:outline-none">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+  </nav>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu" class="fixed inset-0 z-30 bg-brand-navy/95 flex flex-col justify-center items-center gap-8 font-display text-2xl font-bold transition-all duration-300 translate-x-full md:hidden">
+    <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 text-white hover:text-brand-orange">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+    </button>
+    <a href="#home" onclick="toggleMobileMenu()" class="text-white hover:text-brand-orange">Home</a>
+    <a href="#menu" onclick="toggleMobileMenu()" class="text-white hover:text-brand-orange">Menu</a>
+    <a href="#why-us" onclick="toggleMobileMenu()" class="text-white hover:text-brand-orange">Why Us</a>
+    <a href="#contact" onclick="toggleMobileMenu()" class="text-white hover:text-brand-orange">Contact</a>
+    <a href="#menu" onclick="toggleMobileMenu()" class="bg-brand-orange text-white px-8 py-3 rounded-full text-lg shadow-lg">Order Now</a>
+  </div>
+
+  <!-- HERO SECTION WITH PARTICLES -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden pt-20">
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    
+    <!-- Background glow design elements -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-900/20 rounded-full blur-[140px] pointer-events-none"></div>
+
+    <div class="relative z-10 text-center max-w-4xl mx-auto flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 text-brand-orange text-xs md:text-sm font-semibold tracking-wider uppercase mb-6 shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-ping"></span>
+        Karachi's #1 Authentic Dum Biryani
+      </div>
+      
+      <h2 class="text-orange-400 text-3xl md:text-5xl font-serif italic font-medium mb-1 tracking-wide leading-tight">
+کراچی ماموں بریانی  
+      </h2>
+      <h1 class="text-5xl md:text-8xl font-display font-black tracking-tight mb-6 leading-[0.9] text-white">
+        TASTE OF <span class="text-brand-orange drop-shadow-[0_1.2px_1.2px_rgba(249,115,22,0.15)] bg-clip-text">KARACHI</span>
+      </h1>
+      
+      <p class="text-gray-300 text-base md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+        Indulge in a rich culinary heritage. Experience slow-cooked spices, fragrant premium basmati rice, and savory rich gravies forged in the legendary kitchens of Karachi.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center w-full max-w-md">
+        <a href="#menu" class="w-full sm:w-auto bg-brand-orange hover:bg-orange-600 text-white font-bold px-8 py-4 rounded-full transition-all duration-300 shadow-xl shadow-orange-500/20 hover:shadow-orange-500/35 hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          Explore Menu
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" x2="19" y1="12" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#contact" class="w-full sm:w-auto bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold px-8 py-4 rounded-full transition-all duration-300 flex items-center justify-center gap-2">
+          Book Table
+        </a>
+      </div>
+    </div>
+
+    <!-- Decorative Bottom Wave Shape -->
+    <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-[0] z-10">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-[40px] text-brand-navy fill-current">
+        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,91.33,26.8,174.63,47.41,241.54,61.46,321.39,56.44Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu" class="py-24 px-6 md:px-12 bg-brand-navy relative z-10">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-brand-orange text-sm font-semibold tracking-widest uppercase block mb-2">Our Signature Dishes</span>
+        <h2 class="text-3xl md:text-5xl font-display font-black text-white leading-none">THE FLAVOR HIGHWAYS</h2>
+        <div class="h-1.5 w-16 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+        <p class="text-gray-400 mt-4 text-sm md:text-base">Each culinary creation is crafted using legendary recipes handed down over generations. Hand-selected spice blends cooked to absolute perfection.</p>
+      </div>
+
+      <!-- Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- CARD 1: BIRYANI -->
+        <div onclick="openItemModal('biryani')" class="group bg-brand-navyCard rounded-2xl overflow-hidden border border-white/5 shadow-xl hover:shadow-orange-500/5 transition-all duration-500 hover:-translate-y-2 cursor-pointer flex flex-col h-full">
+          <div class="relative overflow-hidden h-64">
+            <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop" alt="Special Chicken Biryani" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyCard via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-4 left-4 bg-orange-500 text-white font-bold text-xs uppercase px-3 py-1 rounded-full shadow-md">Best Seller</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <h3 class="text-xl md:text-2xl font-display font-bold text-white group-hover:text-brand-orange transition-colors">Chicken Biryani</h3>
+                <span class="text-xs text-orange-400 font-serif italic">سندھی چکن بریانی</span>
+              </div>
+              <div class="text-right">
+                <span class="text-xl md:text-2xl font-display font-black text-brand-orange block">Rs. 350</span>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm font-light leading-relaxed mb-6 line-clamp-3">
+              Savor the legendary Karachi-style Biryani, loaded with aromatic, premium long-grain Basmati rice, perfectly tender spiced chicken, and tender golden potatoes. Slow-cooked in traditional dum style.
+            </p>
+            <div class="mt-auto pt-4 border-t border-white/5 flex justify-between items-center text-xs text-gray-400">
+              <span class="flex items-center gap-1"><span class="text-brand-orange">🌶️🌶️🌶️</span> Spicy</span>
+              <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-brand-orange"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 25 Mins</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: NIHARI -->
+        <div onclick="openItemModal('nihari')" class="group bg-brand-navyCard rounded-2xl overflow-hidden border border-white/5 shadow-xl hover:shadow-orange-500/5 transition-all duration-500 hover:-translate-y-2 cursor-pointer flex flex-col h-full">
+          <div class="relative overflow-hidden h-64">
+           <img src="https://tse4.mm.bing.net/th/id/OIP.kb7CQQO0RRs5bFDZsCWe6wHaE8?pid=Api&h=220&P=0" alt=""> <!-- <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop" alt="Shahi Beef Nihari" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"> -->
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyCard via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-4 left-4 bg-amber-500 text-white font-bold text-xs uppercase px-3 py-1 rounded-full shadow-md">Royal Feast</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <h3 class="text-xl md:text-2xl font-display font-bold text-white group-hover:text-brand-orange transition-colors">Beef Nihari</h3>
+                <span class="text-xs text-orange-400 font-serif italic">کراچی بیف نہاری</span>
+              </div>
+              <div class="text-right">
+                <span class="text-xl md:text-2xl font-display font-black text-brand-orange block">Rs. 450</span>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm font-light leading-relaxed mb-6 line-clamp-3">
+              Experience the ultimate slow-cooked luxury originating from Karachi's old city food streets. Thick, tender chunks of premium beef shank are simmered overnight in a rich, bone marrow gravy.
+            </p>
+            <div class="mt-auto pt-4 border-t border-white/5 flex justify-between items-center text-xs text-gray-400">
+              <span class="flex items-center gap-1"><span class="text-brand-orange">🌶️🌶️</span> Medium</span>
+              <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-brand-orange"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 20 Mins</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 3: KEBAB -->
+        <div onclick="openItemModal('kebab')" class="group bg-brand-navyCard rounded-2xl overflow-hidden border border-white/5 shadow-xl hover:shadow-orange-500/5 transition-all duration-500 hover:-translate-y-2 cursor-pointer flex flex-col h-full">
+          <div class="relative overflow-hidden h-64">
+           <img src="https://tse1.mm.bing.net/th/id/OIP.mBhJidZ-M6K5S7vyryfnHgHaEM?pid=Api&h=220&P=0" alt=""> <!-- <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=800&auto=format&fit=crop" alt="Charcoal Seekh Kebab" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"> -->
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navyCard via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-4 left-4 bg-orange-500 text-white font-bold text-xs uppercase px-3 py-1 rounded-full shadow-md">Flame Grilled</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <div class="flex justify-between items-start mb-2">
+              <div>
+                <h3 class="text-xl md:text-2xl font-display font-bold text-white group-hover:text-brand-orange transition-colors">Seekh Kebab</h3>
+                <span class="text-xs text-orange-400 font-serif italic">سیخ کباب کوئلہ</span>
+              </div>
+              <div class="text-right">
+                <span class="text-xl md:text-2xl font-display font-black text-brand-orange block">Rs.480</span>
+              </div>
+            </div>
+            <p class="text-gray-400 text-sm font-light leading-relaxed mb-6 line-clamp-3">
+              Delicately spiced, melt-in-your-mouth skewers made from finely minced premium beef, kneaded with traditional herbs and flame-grilled over natural charcoal embers to a rich smokiness.
+            </p>
+            <div class="mt-auto pt-4 border-t border-white/5 flex justify-between items-center text-xs text-gray-400">
+              <span class="flex items-center gap-1"><span class="text-brand-orange">🌶️🌶️</span> Medium</span>
+              <span class="flex items-center gap-1"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-brand-orange"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> 15 Mins</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US SECTION -->
+  <section id="why-us" class="py-24 px-6 md:px-12 bg-brand-navyLight/40 relative z-10 border-t border-white/5">
+    <div class="max-w-7xl mx-auto">
+      
+      <div class="text-center max-w-xl mx-auto mb-16">
+        <span class="text-brand-orange text-sm font-semibold tracking-widest uppercase block mb-2">Our Standards</span>
+        <h2 class="text-3xl md:text-5xl font-display font-black text-white leading-none">WHY WE ARE BEST IN TOWN</h2>
+        <div class="h-1.5 w-16 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Grid of 4 Boxes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Box 1: Fresh Ingredients -->
+        <div class="group bg-brand-navyCard/60 border border-white/5 hover:border-orange-500/30 p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/[0.03] text-center">
+          <div class="w-14 h-14 bg-orange-500/10 text-brand-orange rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chef-hat"><path d="M17 21h-10a1 1 0 0 1-1-1v-1a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1Z"/><path d="M6 17a4 4 0 0 1-1-7.87 5 5 0 0 1 9.8-1.5 5 5 0 0 1 4.2 4.37A4 4 0 0 1 18 17H6Z"/></svg>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white mb-3">Fresh Ingredients</h3>
+          <p class="text-gray-400 text-sm leading-relaxed font-light">We hand-select premium Basmati rice, freshly sourced halal meat, and spices transported directly from old market lanes of Karachi.</p>
+        </div>
+
+        <!-- Box 2: 20 Years Experience -->
+        <div class="group bg-brand-navyCard/60 border border-white/5 hover:border-orange-500/30 p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/[0.03] text-center">
+          <div class="w-14 h-14 bg-orange-500/10 text-brand-orange rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock-3"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white mb-3">20 Years Experience</h3>
+          <p class="text-gray-400 text-sm leading-relaxed font-light">For two decades, our master chefs (Bhandaris) have preserved and perfected the absolute gold-standard recipe of Karachi style dum biryani.</p>
+        </div>
+
+        <!-- Box 3: Home Delivery -->
+        <div class="group bg-brand-navyCard/60 border border-white/5 hover:border-orange-500/30 p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/[0.03] text-center">
+          <div class="w-14 h-14 bg-orange-500/10 text-brand-orange rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck"><rect width="16" height="13" x="2" y="6" rx="2"/><polygon points="22 10 18 10 18 6 22 10"/><rect width="18" height="13" x="2" y="6" rx="2"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="16.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white mb-3">Home Delivery</h3>
+          <p class="text-gray-400 text-sm leading-relaxed font-light">Piping hot delivery dispatched instantly in insulated heavy-thermal bags, keeping the dum aroma trapped until it reaches your dining table.</p>
+        </div>
+
+        <!-- Box 4: Halal Certified -->
+        <div class="group bg-brand-navyCard/60 border border-white/5 hover:border-orange-500/30 p-8 rounded-2xl transition-all duration-300 hover:shadow-xl hover:shadow-orange-500/[0.03] text-center">
+          <div class="w-14 h-14 bg-orange-500/10 text-brand-orange rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-check"><path d="M20 13c0 5-3.5 7.5-7.66 9.7a1 1 0 0 1-.68 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 .76-.97l8-2a1 1 0 0 1 .48 0l8 2A1 1 0 0 1 20 6z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 class="text-xl font-display font-bold text-white mb-3">Halal Certified</h3>
+          <p class="text-gray-400 text-sm leading-relaxed font-light">100% Halal certified, verified slaughtering processes, and highly hygienic, climate-controlled storage conditions for absolute safety.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & RESERVATION SECTION -->
+  <section id="contact" class="py-24 px-6 md:px-12 bg-brand-navy relative z-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+        
+        <!-- Info Column -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <span class="text-brand-orange text-sm font-semibold tracking-widest uppercase block mb-2">Get in Touch</span>
+            <h2 class="text-4xl md:text-5xl font-display font-black text-white leading-tight mb-6">RESERVE A TABLE OR ORDER BULK</h2>
+            <p class="text-gray-300 font-light leading-relaxed mb-8">
+              Planning a party, family gathering, or a wedding? Want traditional degs of Karachi Biryani delivered right to your event? Reach out to us directly or reserve your table now.
+            </p>
+          </div>
+
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-orange-500/10 text-brand-orange flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </div>
+              <div>
+                <span class="block text-xs uppercase text-gray-400 tracking-widest">Our Location</span>
+                <span class="text-white font-medium">Block 5, Clifton Food Street, Karachi, Pakistan</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-orange-500/10 text-brand-orange flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <span class="block text-xs uppercase text-gray-400 tracking-widest">Phone & Delivery</span>
+                <span class="text-white font-medium">+92 21 3456 7890 / +92 300 1234567</span>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl bg-orange-500/10 text-brand-orange flex items-center justify-center shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <span class="block text-xs uppercase text-gray-400 tracking-widest">Opening Hours</span>
+                <span class="text-white font-medium">Daily: 11:30 AM - 12:30 AM (Midnight)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="lg:col-span-7 bg-brand-navyCard border border-white/5 p-8 md:p-10 rounded-3xl relative overflow-hidden flex flex-col justify-center">
+          
+          <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-6 relative z-10">
+            
+            <div id="form-error-msg" class="hidden bg-red-500/10 border border-red-500/20 text-red-400 p-4 rounded-xl text-sm"></div>
+            <div id="form-success-msg" class="hidden bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 p-6 rounded-2xl text-center">
+              <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h3 class="text-xl font-bold font-display text-white">Inquiry Received Successfully!</h3>
+              <p class="text-gray-300 text-sm mt-1">Our customer service team is dialing your phone number shortly to verify. Shabaash!</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="form-fields-container-1">
+              <div>
+                <label class="block text-xs uppercase text-gray-400 tracking-widest font-semibold mb-2" for="client-name">Your Name</label>
+                <input required type="text" id="client-name" class="w-full bg-brand-navyLight border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all text-sm" placeholder="Bilal Muhammad">
+              </div>
+              <div>
+                <label class="block text-xs uppercase text-gray-400 tracking-widest font-semibold mb-2" for="client-phone">Phone Number (Required)</label>
+                <input required type="tel" id="client-phone" class="w-full bg-brand-navyLight border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all text-sm" placeholder="e.g., 03001234567">
+              </div>
+            </div>
+
+            <div id="form-fields-container-2">
+              <label class="block text-xs uppercase text-gray-400 tracking-widest font-semibold mb-2" for="client-msg">Your Message / Inquiry Details</label>
+              <textarea required id="client-msg" rows="4" class="w-full bg-brand-navyLight border border-white/10 rounded-xl px-4 py-3.5 text-white focus:outline-none focus:border-brand-orange focus:ring-1 focus:ring-brand-orange transition-all text-sm resize-none" placeholder="Write details (e.g., Table for 5 tonight at 8 PM, or order inquiry of 3 Degs of Biryani)"></textarea>
+            </div>
+
+            <button id="form-submit-btn" type="submit" class="w-full bg-brand-orange hover:bg-orange-600 text-white font-bold py-4 rounded-xl transition-all duration-300 shadow-lg shadow-orange-500/10 hover:shadow-orange-500/30 flex items-center justify-center gap-2 cursor-pointer text-sm">
+              Send Message / Reserve
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-brand-navyCard/90 border-t border-white/5 py-12 px-6 md:px-12 text-center text-gray-400 text-sm relative z-10">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-white text-lg">KARACHI<span class="text-brand-orange"> BIRYANI</span></span>
+        <span class="text-[10px] text-gray-500 font-semibold border-l border-white/10 pl-2">© 2026 Karachi Biryani House.</span>
+      </div>
+      <div class="flex gap-6">
+        <a href="#home" class="hover:text-brand-orange transition-colors">Home</a>
+        <a href="#menu" class="hover:text-brand-orange transition-colors">Menu</a>
+        <a href="#why-us" class="hover:text-brand-orange transition-colors">Why Us</a>
+        <a href="#contact" class="hover:text-brand-orange transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DETAIL POPUP MODAL -->
+  <div id="detailModal" class="fixed inset-0 z-50 flex items-center justify-center px-4 hidden">
+    <!-- Backdrop -->
+    <div onclick="closeItemModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    
+    <!-- Modal Box -->
+    <div class="relative bg-brand-navyCard border border-white/10 rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto z-10 shadow-2xl animate-[fadeIn_0.3s_ease]">
+      <button onclick="closeItemModal()" class="absolute top-4 right-4 bg-brand-navy p-2 rounded-full text-gray-400 hover:text-white border border-white/5 hover:border-white/10 transition-colors cursor-pointer z-20">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
+      </button>
+
+      <div class="relative h-60 md:h-72 w-full overflow-hidden">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-navyCard via-transparent to-transparent"></div>
+        <span id="modalTag" class="absolute top-4 left-4 bg-brand-orange text-white font-bold text-xs uppercase px-3 py-1 rounded-full"></span>
+      </div>
+
+      <div class="p-6 md:p-8">
+        <div class="flex flex-col md:flex-row justify-between items-start gap-4 mb-4">
+          <div>
+            <h3 id="modalName" class="text-2xl md:text-3xl font-display font-black text-white"></h3>
+            <span id="modalLocalName" class="text-brand-orange text-sm font-serif italic block mt-0.5"></span>
+          </div>
+          <div class="text-left md:text-right">
+            <span id="modalPrice" class="text-2xl md:text-3xl font-display font-black text-brand-orange"></span>
+            <span class="block text-xs text-gray-400">All Taxes Included</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 bg-brand-navyLight border border-white/5 rounded-2xl p-4 mb-6 text-center text-xs text-gray-300">
+          <div>
+            <span class="block text-gray-400 font-semibold mb-1">Spice Scale</span>
+            <span id="modalSpice" class="text-white font-bold"></span>
+          </div>
+          <div>
+            <span class="block text-gray-400 font-semibold mb-1">Portion Size</span>
+            <span id="modalServings" class="text-white font-bold"></span>
+          </div>
+          <div>
+            <span class="block text-gray-400 font-semibold mb-1">Prep Time</span>
+            <span id="modalPrep" class="text-white font-bold"></span>
+          </div>
+        </div>
+
+        <div class="mb-6">
+          <h4 class="text-sm uppercase text-brand-orange font-bold tracking-widest mb-2">Ingredients</h4>
+          <ul id="modalIngredients" class="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-gray-300 list-disc list-inside">
+          </ul>
+        </div>
+
+        <div class="mb-8">
+          <h4 class="text-sm uppercase text-brand-orange font-bold tracking-widest mb-2">Chef's Notes</h4>
+          <p id="modalDescription" class="text-gray-300 text-sm font-light leading-relaxed"></p>
+        </div>
+
+        <!-- Simulated Order Control -->
+        <div class="border-t border-white/5 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div class="flex items-center gap-3 bg-brand-navyLight border border-white/10 rounded-xl p-1.5 w-full sm:w-auto justify-between sm:justify-start">
+            <button onclick="changeModalQty(-1)" class="w-10 h-10 rounded-lg text-gray-400 hover:text-white hover:bg-brand-navy transition-colors font-bold text-xl cursor-pointer">-</button>
+            <span id="modalQty" class="font-display font-bold text-white text-lg w-12 text-center">1</span>
+            <button onclick="changeModalQty(1)" class="w-10 h-10 rounded-lg text-gray-400 hover:text-white hover:bg-brand-navy transition-colors font-bold text-xl cursor-pointer">+</button>
+          </div>
+          <button onclick="placeModalOrder()" class="w-full sm:w-auto bg-brand-orange hover:bg-orange-600 text-white font-bold px-10 py-4 rounded-xl transition-all shadow-lg hover:shadow-orange-500/20 text-sm flex items-center justify-center gap-2 cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            Submit Order Inquiry
+          </button>
+        </div>
+
+        <!-- Simulated Success Prompt -->
+        <div id="modal-order-success" class="hidden mt-4 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 p-4 rounded-xl text-center text-xs font-semibold">
+          Shabaash! Order Inquiry for <span id="success-item-details"></span> registered. Dispatch rider preparing!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JS CODES -->
+  <script>
+    // Item database for modal
+    const itemsDb = {
+      biryani: {
+        name: "Special Chicken Biryani",
+        localName: "سندھی چکن بریانی",
+        price: "Rs. 350",
+        tag: "Best Seller",
+        spice: "🌶️🌶️🌶️ (Spicy)",
+        servings: "1-2 Persons",
+        prep: "25 Mins",
+        image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop",
+        description: "Savor the legendary Karachi-style Biryani, loaded with aromatic, premium long-grain Basmati rice, perfectly tender spiced chicken, and tender golden potatoes. Slow-cooked in the traditional \"dum\" style with layers of fresh mint, coriander, dried plums (Aloo Bukhara), lemon slices, and saffron water for that mesmerizing aroma.",
+        ingredients: ["Premium Basmati Rice", "Halal Tender Chicken", "Home-ground Biryani Spice Blend", "Fresh Mint & Coriander", "Aloo Bukhara (Dried Plums)", "Yogurt & Saffron Water"]
+      },
+      nihari: {
+        name: "Shahi Beef Nihari",
+        localName: "کراچی بیف نہاری",
+        price: "Rs. 450",
+        tag: "Royal Feast",
+        spice: "🌶️🌶️ (Medium-Spicy)",
+        servings: "1 Person",
+        prep: "20 Mins",
+        image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop",
+        description: "Experience the ultimate slow-cooked luxury originating from Karachi's old city food streets. Thick, tender chunks of premium beef shank are simmered overnight in a rich, velvety, deeply spiced bone marrow gravy. Best enjoyed with raw ginger, green chilies, coriander, and fresh lime.",
+        ingredients: ["Beef Shank (Bong)", "Bone Marrow (Nalli)", "Signature Nihari Masala", "Whole Wheat Thickener", "Ginger, Chilies & Lime"]
+      },
+      kebab: {
+        name: "Charcoal Seekh Kebab",
+        localName: "سیخ کباب کوئلہ",
+        price: "Rs. 280",
+        tag: "Flame Grilled",
+        spice: "🌶️🌶️ (Medium-Spicy)",
+        servings: "1 Person",
+        prep: "15 Mins",
+        image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=800&auto=format&fit=crop",
+        description: "Delicately spiced, melt-in-your-mouth skewers made from finely minced premium beef, kneaded with traditional herbs and fresh papaya paste. Flame-grilled over natural charcoal embers to a rich smokiness while retaining ultimate juiciness. Served with onion rings and cooling mint raita.",
+        ingredients: ["Premium Minced Beef", "Raw Papaya Paste", "Garam Masala Blend", "Fresh Mint & Onions", "Cool Mint Yogurt Raita"]
+      }
+    };
+
+    let activeModalItem = null;
+    let modalQty = 1;
+
+    // Scroll effect for Navbar background
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 40) {
+        navbar.classList.add('bg-brand-navy/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/5');
+        navbar.classList.remove('bg-transparent', 'py-4');
+        navbar.classList.add('py-3');
+      } else {
+        navbar.classList.remove('bg-brand-navy/95', 'backdrop-blur-md', 'shadow-lg', 'border-b', 'border-white/5', 'py-3');
+        navbar.classList.add('bg-transparent', 'py-4');
+      }
+    });
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu.classList.contains('translate-x-full')) {
+        menu.classList.remove('translate-x-full');
+      } else {
+        menu.classList.add('translate-x-full');
+      }
+    }
+
+    // Modal Actions
+    function openItemModal(itemId) {
+      const item = itemsDb[itemId];
+      if (!item) return;
+      
+      activeModalItem = itemId;
+      modalQty = 1;
+      document.getElementById('modalQty').innerText = modalQty;
+      
+      document.getElementById('modalImage').src = item.image;
+      document.getElementById('modalImage').alt = item.name;
+      document.getElementById('modalTag').innerText = item.tag;
+      document.getElementById('modalName').innerText = item.name;
+      document.getElementById('modalLocalName').innerText = item.localName;
+      document.getElementById('modalPrice').innerText = item.price;
+      document.getElementById('modalSpice').innerText = item.spice;
+      document.getElementById('modalServings').innerText = item.servings;
+      document.getElementById('modalPrep').innerText = item.prep;
+      document.getElementById('modalDescription').innerText = item.description;
+
+      const ingUl = document.getElementById('modalIngredients');
+      ingUl.innerHTML = '';
+      item.ingredients.forEach(ing => {
+        const li = document.createElement('li');
+        li.innerText = ing;
+        ingUl.appendChild(li);
+      });
+
+      // Reset success prompt
+      document.getElementById('modal-order-success').classList.add('hidden');
+
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeItemModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function changeModalQty(amount) {
+      modalQty = Math.max(1, modalQty + amount);
+      document.getElementById('modalQty').innerText = modalQty;
+    }
+
+    function placeModalOrder() {
+      const item = itemsDb[activeModalItem];
+      if (!item) return;
+
+      const successSpan = document.getElementById('success-item-details');
+      successSpan.innerText = modalQty + 'x ' + item.name;
+      
+      const successPrompt = document.getElementById('modal-order-success');
+      successPrompt.classList.remove('hidden');
+
+      setTimeout(() => {
+        closeItemModal();
+      }, 3000);
+    }
+
+    // Contact Form submission
+    function handleFormSubmit(event) {
+      event.preventDefault();
+      const phoneInput = document.getElementById('client-phone').value;
+      const messageInput = document.getElementById('client-msg').value;
+      const nameInput = document.getElementById('client-name').value;
+      const errorDiv = document.getElementById('form-error-msg');
+      const successDiv = document.getElementById('form-success-msg');
+
+      errorDiv.classList.add('hidden');
+      errorDiv.innerText = '';
+
+      const phoneRegex = /^[0-9+\s-]{7,15}$/;
+      if (!phoneRegex.test(phoneInput)) {
+        errorDiv.classList.remove('hidden');
+        errorDiv.innerText = 'Please enter a valid phone number (7 to 15 digits).';
+        return;
+      }
+
+      if (messageInput.trim().length < 10) {
+        errorDiv.classList.remove('hidden');
+        errorDiv.innerText = 'Please share a detailed message (at least 10 letters).';
+        return;
+      }
+
+      // Hide input fields & Show Success Block
+      document.getElementById('form-fields-container-1').classList.add('hidden');
+      document.getElementById('form-fields-container-2').classList.add('hidden');
+      document.getElementById('form-submit-btn').classList.add('hidden');
+      successDiv.classList.remove('hidden');
+    }
+
+    // Canvas falling grain animation
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    let width = canvas.width = canvas.offsetWidth;
+    let height = canvas.height = canvas.offsetHeight;
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+    });
+
+    class StandaloneParticle {
+      constructor() {
+        this.reset();
+        this.y = Math.random() * height;
+      }
+      reset() {
+        this.x = Math.random() * width;
+        this.y = -20;
+        this.type = Math.random() > 0.35 ? 'rice' : 'spice';
+        this.size = this.type === 'rice' ? Math.random() * 5 + 3 : Math.random() * 3 + 2;
+        this.speedY = Math.random() * 0.7 + 0.3;
+        this.speedX = Math.random() * 0.4 - 0.2;
+        this.rotation = Math.random() * 360;
+        this.rotationSpeed = Math.random() * 1.5 - 0.75;
+        this.opacity = Math.random() * 0.4 + 0.15;
+        this.color = this.type === 'rice' 
+          ? 'rgba(254, 243, 199, ' + this.opacity + ')' 
+          : 'rgba(249, 115, 22, ' + this.opacity + ')';
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.y / 30) * 0.15;
+        this.rotation += this.rotationSpeed;
+        if (this.y > height + 20 || this.x < -20 || this.x > width + 20) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate((this.rotation * Math.PI) / 180);
+        ctx.fillStyle = this.color;
+        if (this.type === 'rice') {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, this.size, this.size / 2.5, 0, 0, 2 * Math.PI);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size, 0, 2 * Math.PI);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    const particlesList = [];
+    for (let i = 0; i < 40; i++) {
+      particlesList.push(new StandaloneParticle());
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, width, height);
+      particlesList.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
